@@ -35,7 +35,9 @@
   .tabs{display:flex;gap:6px;margin:0 0 26px;border-bottom:1px solid var(--line);}
   .tabs button{background:none;border:none;padding:10px 16px;font-size:15px;color:var(--ink-soft);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;}
   .tabs button.on{color:var(--ink);border-bottom-color:var(--plum);font-weight:600;}
-  @media(max-width:480px){.tabs button{padding:10px 11px;font-size:14px;}}
+  .tabs button{white-space:nowrap;}
+  @media(max-width:480px){.tabs{gap:2px;}.tabs button{padding:10px 8px;font-size:14px;}}
+  @media(max-width:380px){.tabs button{padding:10px 6px;font-size:13px;}}
 
   .btn{background:var(--plum);color:#fff;border:none;padding:9px 16px;border-radius:2px;font-size:14px;cursor:pointer;font-weight:600;font-family:inherit;}
   .btn.ghost{background:none;color:var(--ink-soft);border:1px solid var(--line);font-weight:400;}
@@ -221,6 +223,77 @@
   .dpair .da{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
   .dpair .da .btn{padding:5px 10px;font-size:12px;}
 
+  /* ---------- 日程 ---------- */
+  .plan-layout{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);gap:28px;align-items:start;margin-bottom:34px;}
+  @media(max-width:820px){.plan-layout{grid-template-columns:1fr;}}
+  @media(min-width:821px){.plan-cal{order:-1;}}
+  .plan-day{background:var(--plum-deep);color:#F3EEE6;border-radius:3px;padding:20px 22px 22px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;}
+  .pd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;}
+  .pd-title{font-family:Georgia,"Noto Serif TC",serif;font-size:21px;font-weight:400;margin:0;}
+  .pd-today{font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:11px;font-weight:600;background:var(--gold);color:#2B2114;border-radius:10px;padding:1px 8px;margin-left:8px;vertical-align:middle;}
+  .pd-nav{display:flex;gap:6px;flex:none;}
+  .pd-nav button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#F3EEE6;border-radius:2px;padding:4px 10px;font-size:14px;cursor:pointer;}
+  .pd-sub{font-size:12px;color:#D8CCC8;margin-bottom:6px;}
+  .pd-sec{margin-top:16px;}
+  .pd-sec h4{font-size:12px;font-weight:600;color:#D8CCC8;margin:0 0 8px;letter-spacing:.03em;}
+  .pd-none{font-size:13px;color:#CDBFBA;padding:4px 0;line-height:1.5;}
+  .fitem.lock{opacity:.7;cursor:default;}
+  .fitem.ro{cursor:default;}
+  .fitem.ro .ftx{text-decoration:none;opacity:.85;}
+  .fitem .mi{color:#E8B27A;}
+  .pcal{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;}
+  .pcal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;}
+  .pcal-head b{font-size:16px;font-weight:600;}
+  .pcal-head button{background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:2px;padding:4px 10px;cursor:pointer;font-size:14px;}
+  .pcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .pcal-dow{font-size:11px;color:var(--ink-soft);text-align:center;padding:2px 0;}
+  .pcell{border:1px solid transparent;border-radius:3px;background:#fff;min-height:54px;padding:5px 2px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--ink);}
+  .pcell.out{opacity:.38;}
+  .pcell.today{border-color:var(--plum);font-weight:700;}
+  .pcell.sel{background:var(--plum);color:#fff;}
+  .pcell .bd{font-size:10px;border-radius:8px;padding:0 5px;background:#F6F1E6;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .pcell.sel .bd{background:rgba(255,255,255,.25);color:#fff;}
+  .pcell .bd.full{background:#E7EBE1;color:var(--sage);}
+  .pcell .bd.miss{background:#F3E3D2;color:var(--gold);}
+  .wds{display:inline-flex;gap:3px;margin-top:6px;}
+  .wds i{font-style:normal;font-size:11px;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#EFEADC;color:var(--ink-soft);}
+  .wds i.on{background:var(--c);color:#fff;}
+  .plan-ics{margin-top:16px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;}
+  .plan-ics .plain{margin-top:10px;margin-bottom:0;}
+
+  /* ---------- 連結 ---------- */
+  .lk-add{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:18px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;}
+  .lk-add h2{font-size:15px;font-weight:600;color:var(--ink-soft);margin:0 0 12px;}
+  .lk-add textarea,.lk-add input[type=text],.lk-add select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:2px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);}
+  .lk-add textarea{resize:vertical;min-height:64px;line-height:1.4;}
+  .lk-add .r{display:grid;grid-template-columns:1fr 190px;gap:8px;margin-top:8px;}
+  @media(max-width:640px){.lk-add .r{grid-template-columns:1fr;}}
+  .lk-add .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .lk-pre{font-size:12px;color:var(--ink-soft);margin-top:8px;min-height:18px;line-height:1.8;}
+  .lkbar{font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:13px;margin:0 0 14px;padding:9px 12px;border-radius:2px;background:#E7EBE1;color:#4D5A3B;line-height:1.5;}
+  .lkbar.warn2{background:#F3E3D2;color:#8A5A12;}
+  .lk-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;}
+  .lk-filter .f{flex:1;min-width:150px;}
+  .lk-filter label{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:4px;}
+  .lk-filter input,.lk-filter select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:2px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);}
+  .lk-tools{display:flex;gap:8px;}
+  .lk-tools .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn.ghost.dangerghost{color:#A6543D;border-color:#D9B3A6;}
+  .lk-sum{font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:13px;color:var(--ink-soft);margin-bottom:8px;min-height:18px;}
+  table.lk{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:3px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:14px;}
+  table.lk th{font-weight:600;font-size:12px;color:var(--ink-soft);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:#F6F1E6;}
+  table.lk td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.lk tr:last-child td{border-bottom:none;}
+  table.lk .t{width:118px;}
+  table.lk .n a{color:var(--plum);word-break:break-word;}
+  table.lk .n .sm{font-size:12px;color:var(--ink-soft);margin-top:3px;word-break:break-all;}
+  table.lk .a{text-align:right;width:140px;}
+  .lacts{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:flex-end;}
+  .ltype{display:inline-block;font-size:12px;border-left:4px solid var(--c);padding:1px 8px 1px 7px;background:#F6F1E6;border-radius:2px;white-space:nowrap;}
+  .ltype.mob{display:none;margin-bottom:5px;}
+  @media(max-width:560px){table.lk .t,table.lk th.t{display:none;}.ltype.mob{display:inline-block;}table.lk .a{width:auto;}}
+  .macts .dangerbtn:disabled{opacity:.4;cursor:not-allowed;}
+
   /* ---------- 視窗（共用） ---------- */
   .mbg{position:fixed;inset:0;background:rgba(43,42,38,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20;}
   .modal{background:var(--card);border-radius:4px;width:100%;max-width:500px;max-height:88vh;overflow:auto;padding:24px;border-top:4px solid var(--c);font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;animation:rise .25s ease-out;}
@@ -283,8 +356,10 @@
   <nav class="tabs">
     <button data-tab="friends">約朋友</button>
     <button data-tab="goals">目標</button>
+    <button data-tab="plan">日程</button>
     <button data-tab="cpd">CPD</button>
     <button data-tab="map">工程</button>
+    <button data-tab="links">連結</button>
   </nav>
 
   <!-- ===== 約朋友 ===== -->
@@ -330,6 +405,52 @@
         <div id="list"></div>
       </div>
     </div>
+  </section>
+
+  <!-- ===== 日程 ===== -->
+  <section id="view-plan" hidden>
+    <div class="plan-layout">
+      <div class="plan-day" id="planDay"></div>
+      <div class="plan-cal" id="planCal"></div>
+    </div>
+    <div class="f-head">
+      <h2>每週恆常任務</h2>
+      <button class="linkbtn" id="addRoutine">+ 新增恆常任務</button>
+    </div>
+    <div id="routineList"></div>
+    <div class="plan-ics">
+      <button class="btn ghost" type="button" id="icsBtn">匯出到 iPhone 日曆（.ics）</button>
+      <div class="plain" id="planMsg">網頁唔可以直接連線 iPhone 日曆。撳掣會產生一個 .ics 檔，匯入一次之後，恆常任務會喺 iPhone 日曆自動逢週重複。喺 Jarvis 改咗任務，要再匯出匯入一次。</div>
+    </div>
+  </section>
+
+  <!-- ===== 連結 ===== -->
+  <section id="view-links" hidden>
+    <form class="lk-add" id="lkForm" autocomplete="off">
+      <h2>儲存連結</h2>
+      <textarea id="lkUrl" rows="2" placeholder="貼上連結（可以一次貼多條，或者連同 WhatsApp 轉嚟嘅文字一齊貼）"></textarea>
+      <div class="r">
+        <input type="text" id="lkName" placeholder="名稱／備註（可選，只用於單一連結）">
+        <select id="lkType"></select>
+      </div>
+      <div class="lk-pre" id="lkPre"></div>
+      <div id="lkDup"></div>
+      <div class="acts">
+        <button class="btn" type="submit">儲存</button>
+        <button class="btn ghost" type="button" id="lkPaste">貼上剪貼簿並儲存</button>
+      </div>
+    </form>
+    <div class="lkbar" id="lkBar" hidden></div>
+    <div class="lk-filter">
+      <div class="f"><label for="lkSearch">搜尋</label><input id="lkSearch" type="text" placeholder="名稱、網址或類型"></div>
+      <div class="f"><label for="lkFilterType">類型</label><select id="lkFilterType"></select></div>
+      <div class="lk-tools">
+        <button class="btn ghost" type="button" id="lkCopyAll">複製全部</button>
+        <button class="btn ghost dangerghost" type="button" id="lkClear">清除全部</button>
+      </div>
+    </div>
+    <div class="lk-sum" id="lkSum"></div>
+    <div id="lkTable"></div>
   </section>
 
   <!-- ===== CPD ===== -->
@@ -433,6 +554,8 @@ const LS_F = 'jarvis_friends_v1';
 const LS_G = 'goal_rings_v1';
 const LS_C = 'jarvis_cpd_v1';
 const LS_E = 'jarvis_eng_v1';
+const LS_R = 'jarvis_routine_v1';
+const LS_L = 'jarvis_links_v1';
 const LS_TAB = 'jarvis_tab';
 const LS_CODE = 'jarvis_code';
 
@@ -452,7 +575,7 @@ function setStatus(s){
 
 function pushNow(field){
   if(!sync.ref) return;
-  const src = field==='friends' ? friends : field==='cpd' ? cpd : field==='eng' ? eng : state;
+  const src = field==='friends' ? friends : field==='cpd' ? cpd : field==='eng' ? eng : field==='routine' ? routine : field==='links' ? links : state;
   const payload = JSON.stringify(src);
   sync.setDoc(sync.ref, {[field]:payload, updated:Date.now()}, {merge:true})
     .then(()=>{ if(sync.status!=='offline') setStatus('synced'); })
@@ -480,6 +603,14 @@ function applyRemote(d){
     if(d.eng){
       const r = migrateEng(JSON.parse(d.eng));
       if(JSON.stringify(r) !== JSON.stringify(eng)){ eng = r; lsSet(LS_E, eng); changed = true; }
+    }
+    if(d.routine){
+      const r = migrateRoutine(JSON.parse(d.routine));
+      if(JSON.stringify(r) !== JSON.stringify(routine)){ routine = r; lsSet(LS_R, routine); changed = true; }
+    }
+    if(d.links){
+      const r = migrateLinks(JSON.parse(d.links));
+      if(JSON.stringify(r) !== JSON.stringify(links)){ links = r; lsSet(LS_L, links); changed = true; }
     }
   }catch(e){ console.error(e); }
   if(changed){ renderAllViews(); }
@@ -523,11 +654,13 @@ async function initSync(){
       if(snap.metadata.hasPendingWrites) return;
       if(!snap.exists()){
         if(snap.metadata.fromCache) return;
-        pushNow('friends'); pushNow('goals'); pushNow('cpd'); pushNow('eng'); setStatus('synced'); return;
+        pushNow('friends'); pushNow('goals'); pushNow('cpd'); pushNow('eng'); pushNow('routine'); pushNow('links'); setStatus('synced'); return;
       }
       const d = snap.data();
       if(!d.cpd && cpd.length) pushNow('cpd');
       if(!d.eng && eng.nodes.length) pushNow('eng');
+      if(!d.routine && routine.items.length) pushNow('routine');
+      if(!d.links && links.length) pushNow('links');
       if(modalOpen()){ pendingRemote = d; }
       else applyRemote(d);
       setStatus(navigator.onLine ? 'synced' : 'offline');
@@ -1025,6 +1158,8 @@ function renderAllViews(){
   refreshBackground(); renderFriends();
   if(typeof renderCpd==='function' && document.getElementById('cpdTable')) renderCpd();
   if(typeof renderMap==='function' && document.getElementById('mapBody')) renderMap();
+  if(typeof renderPlan==='function' && document.getElementById('planDay')) renderPlan();
+  if(typeof renderLinks==='function' && document.getElementById('lkTable')) renderLinks();
 }
 function refresh(draft){
   refreshBackground();
@@ -2042,13 +2177,671 @@ function openNodeModal(id, presetParent){
 }
 
 /* =====================================================================
+   日程：每週恆常任務 + 日曆
+   資料：routine.items = 恆常任務；routine.done = { 'YYYY-MM-DD': [已完成嘅任務 id] }
+   ===================================================================== */
+const WD = ['日','一','二','三','四','五','六'];            // getDay()：0 = 日
+const WD_ORDER = [1,2,3,4,5,6,0];                            // 星期一開頭
+const R_COLORS = ['#3B6EA5','#C0453A','#6F7C5C','#D98A2B','#6B3F55','#2F8F8A','#8A6D3B'];
+const ALARMS = [['','不提醒'],['on','準時提醒'],['10','提前 10 分鐘'],['60','提前 1 小時']];
+
+function migrateRoutine(s){
+  s = s || {};
+  s.items = (Array.isArray(s.items) ? s.items : []).map(r=>({
+    id:r.id, name:r.name||'',
+    days:(Array.isArray(r.days) ? r.days : []).filter(d=>Number.isInteger(d) && d>=0 && d<=6),
+    time:r.time||'', dur:parseInt(r.dur)||0, alarm:r.alarm||'', note:r.note||'',
+    color:r.color||'', paused:!!r.paused, rev:parseInt(r.rev)||1, created:r.created||''
+  }));
+  s.done = (s.done && typeof s.done==='object' && !Array.isArray(s.done)) ? s.done : {};
+  return s;
+}
+let routine = migrateRoutine(lsGet(LS_R, null));
+
+const todayStr = ()=> ymd(new Date());
+function parseYmd(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function addDaysStr(s,n){ const d = parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function weekKeyOf(s){ const d = parseYmd(s); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return ymd(d); }   // 星期一
+function fmtDay(s){ const d = parseYmd(s); return `${d.getMonth()+1}月${d.getDate()}日 星期${WD[d.getDay()]}`; }
+function hmAdd(hm, mins){
+  const [h,m] = hm.split(':').map(Number);
+  const t = (((h*60 + m + mins) % 1440) + 1440) % 1440;
+  return `${pad(Math.floor(t/60))}:${pad(t%60)}`;
+}
+const rColor = r => r.color || R_COLORS[0];
+const rSince = r => r.created ? ymd(new Date(r.created)) : '0000-00-00';   // 建立日之前唔當「未完成」
+const rTime = r => r.time ? (r.dur ? `${r.time}–${hmAdd(r.time, r.dur)}` : r.time) : '全日';
+
+function saveRoutine(){
+  const cut = addDaysStr(todayStr(), -400);                                 // 只保留最近 400 日嘅完成記錄
+  Object.keys(routine.done).forEach(k=>{ if(k < cut) delete routine.done[k]; });
+  lsSet(LS_R, routine); push('routine');
+}
+function routinesOn(s){
+  const wd = parseYmd(s).getDay();
+  return routine.items
+    .filter(r=>!r.paused && r.days.includes(wd) && s >= rSince(r))
+    .sort((a,b)=> (a.time||'99:99').localeCompare(b.time||'99:99') || a.name.localeCompare(b.name));
+}
+const rDone = (id, s) => (routine.done[s] || []).includes(id);
+function setRDone(id, s, on){
+  const set = new Set(routine.done[s] || []);
+  if(on) set.add(id); else set.delete(id);
+  if(set.size) routine.done[s] = [...set]; else delete routine.done[s];
+  saveRoutine();
+}
+function weekStat(r){
+  const t = todayStr(), mon = weekKeyOf(t);
+  let plan = 0, done = 0;
+  for(let i=0;i<7;i++){
+    const s = addDaysStr(mon, i);
+    if(s > t) break;
+    if(r.days.includes(parseYmd(s).getDay()) && s >= rSince(r)){ plan++; if(rDone(r.id, s)) done++; }
+  }
+  return {plan, done};
+}
+
+/* 某一日要睇嘅「目標」任務：今日焦點只喺今日出；本週／本月焦點喺嗰個週期入面每日都出 */
+function focusFor(s){
+  const out = {day:[], week:[], month:[], doneOther:[]};
+  if(s === todayStr()) out.day = slotTasks('day');
+  if(weekKeyOf(s) === curKey('week')) out.week = slotTasks('week');
+  if(s.slice(0,7) === curKey('month')) out.month = slotTasks('month');
+  const used = new Set([...out.day, ...out.week, ...out.month].map(x=>x.t.id));
+  state.goals.forEach(g=>g.tasks.forEach(tk=>{
+    if(tk.done && tk.doneAt && ymd(new Date(tk.doneAt)) === s && !used.has(tk.id)) out.doneOther.push({g, t:tk});
+  }));
+  return out;
+}
+
+let planSel = todayStr();
+let planMonth = planSel.slice(0,7);
+
+function renderPlan(){
+  if(!document.getElementById('planDay')) return;
+  renderPlanDay(); renderPlanCal(); renderRoutineList();
+}
+
+function renderPlanDay(){
+  const s = planSel, today = todayStr(), isToday = s === today, future = s > today;
+  const rs = routinesOn(s), f = focusFor(s);
+  const total = rs.length + f.day.length;
+  const done = rs.filter(r=>rDone(r.id, s)).length + f.day.filter(x=>x.t.done).length;
+
+  const rItem = r=>{
+    const dn = rDone(r.id, s);
+    return `<label class="fitem ${dn?'done':''} ${future?'lock':''}" style="--c:${rColor(r)}">
+      <input type="checkbox" data-r="${r.id}" ${dn?'checked':''} ${future?'disabled':''}>
+      <span class="ftx">${esc(r.name)}<small>${rTime(r)}${r.note?' · '+esc(r.note):''}${(!dn && s<today)?'<span class="mi"> · 未完成</span>':''}</small></span></label>`;
+  };
+  const gItem = ({g, t:tk})=>`<label class="fitem ${tk.done?'done':''}" style="--c:${cat(g.cat).color}">
+      <input type="checkbox" data-g="${g.id}" data-t="${tk.id}" ${tk.done?'checked':''}>
+      <span class="ftx">${esc(tk.text)}<small>${esc(g.name)}</small></span></label>`;
+  const roItem = ({g, t:tk})=>`<div class="fitem done ro" style="--c:${cat(g.cat).color}">
+      <span class="ftx">✓ ${esc(tk.text)}<small>${esc(g.name)}</small></span></div>`;
+
+  let h = `<div class="pd-head">
+      <h2 class="pd-title">${fmtDay(s)}${isToday?'<span class="pd-today">今日</span>':''}</h2>
+      <div class="pd-nav"><button type="button" data-pd="-1">‹</button>${isToday?'':'<button type="button" data-pd="today">今日</button>'}<button type="button" data-pd="1">›</button></div>
+    </div>
+    <div class="pd-sub">${total ? `${done}/${total} 完成` : '呢日冇排任務'}</div>`;
+  h += `<div class="pd-sec"><h4>每週恆常任務</h4>${rs.length ? rs.map(rItem).join('') : '<div class="pd-none">呢日冇恆常任務。</div>'}</div>`;
+  if(isToday) h += `<div class="pd-sec"><h4>今日焦點</h4>${f.day.length ? f.day.map(gItem).join('') : '<div class="pd-none">未有今日焦點，去「目標」排最多 2 件。</div>'}</div>`;
+  if(f.week.length) h += `<div class="pd-sec"><h4>本週焦點（唔限日子）</h4>${f.week.map(gItem).join('')}</div>`;
+  if(f.month.length) h += `<div class="pd-sec"><h4>本月焦點（唔限日子）</h4>${f.month.map(gItem).join('')}</div>`;
+  if(f.doneOther.length) h += `<div class="pd-sec"><h4>當日完成咗嘅 sub-task</h4>${f.doneOther.map(roItem).join('')}</div>`;
+  $('#planDay').innerHTML = h;
+}
+
+function renderPlanCal(){
+  const [Y, M] = planMonth.split('-').map(Number);
+  const lead = (new Date(Y, M-1, 1).getDay() + 6) % 7;
+  const dim = new Date(Y, M, 0).getDate();
+  const weeks = Math.ceil((lead + dim) / 7);
+  const today = todayStr();
+  let cells = WD_ORDER.map(d=>`<div class="pcal-dow">${WD[d]}</div>`).join('');
+  for(let i=0; i<weeks*7; i++){
+    const d = new Date(Y, M-1, 1 - lead + i), s = ymd(d);
+    const rs = routinesOn(s);
+    let tot = rs.length, dn = rs.filter(r=>rDone(r.id, s)).length;
+    if(s === today){ const f = slotTasks('day'); tot += f.length; dn += f.filter(x=>x.t.done).length; }
+    let bd = '';
+    if(tot){
+      const cls = s > today ? '' : dn === tot ? 'full' : s < today ? 'miss' : '';
+      bd = `<span class="bd ${cls}">${s > today ? tot : dn+'/'+tot}</span>`;
+    }
+    cells += `<button type="button" class="pcell ${d.getMonth()!==M-1?'out':''} ${s===today?'today':''} ${s===planSel?'sel':''}" data-day="${s}"><span>${d.getDate()}</span>${bd}</button>`;
+  }
+  $('#planCal').innerHTML = `<div class="pcal">
+    <div class="pcal-head"><button type="button" data-cm="-1">‹</button><b>${Y} 年 ${M} 月</b>
+      <span><button type="button" data-cm="today">今日</button> <button type="button" data-cm="1">›</button></span></div>
+    <div class="pcal-grid">${cells}</div>
+    <div class="plain" style="margin:10px 0 0">數字 = 已完成／當日任務數（今日包括今日焦點）；未來嘅日子只顯示任務數。</div>
+  </div>`;
+}
+
+function renderRoutineList(){
+  const box = $('#routineList');
+  if(!routine.items.length){ box.innerHTML = '<div class="empty">仲未有恆常任務，撳「新增恆常任務」，例如：逢星期一、三、五跑步。</div>'; return; }
+  box.innerHTML = routine.items.map(r=>{
+    const ws = weekStat(r);
+    return `<div class="f-card" style="--c:${rColor(r)};${r.paused?'opacity:.55;':''}">
+      <div class="l">
+        <div class="nm">${esc(r.name)}${r.paused?' <span class="pill ok">暫停</span>':''}</div>
+        <div class="tg">${rTime(r)}${r.alarm?' · 有提醒':''}${r.note?' · '+esc(r.note):''}</div>
+        <div class="wds">${WD_ORDER.map(d=>`<i class="${r.days.includes(d)?'on':''}">${WD[d]}</i>`).join('')}</div>
+      </div>
+      <div class="rt">${!r.paused && ws.plan ? `<span class="pill ${ws.done===ws.plan?'ok':'over'}">本週 ${ws.done}/${ws.plan}</span>` : ''}
+        <button class="txtbtn" data-redit="${r.id}">編輯</button></div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 互動 ---------- */
+$('#view-plan').addEventListener('click',e=>{
+  const pd = e.target.closest('[data-pd]');
+  if(pd){
+    planSel = pd.dataset.pd==='today' ? todayStr() : addDaysStr(planSel, parseInt(pd.dataset.pd));
+    planMonth = planSel.slice(0,7); renderPlan(); return;
+  }
+  const cm = e.target.closest('[data-cm]');
+  if(cm){
+    if(cm.dataset.cm==='today'){ planSel = todayStr(); planMonth = planSel.slice(0,7); }
+    else{
+      const [Y,M] = planMonth.split('-').map(Number);
+      planMonth = ymd(new Date(Y, M-1+parseInt(cm.dataset.cm), 1)).slice(0,7);
+    }
+    renderPlan(); return;
+  }
+  const cell = e.target.closest('[data-day]');
+  if(cell){ planSel = cell.dataset.day; planMonth = planSel.slice(0,7); renderPlan(); return; }
+  const ed = e.target.closest('[data-redit]');
+  if(ed) openRoutineModal(ed.dataset.redit);
+});
+$('#view-plan').addEventListener('change',e=>{
+  const c = e.target;
+  if(!c || c.type!=='checkbox') return;
+  if(c.dataset.r){ setRDone(c.dataset.r, planSel, c.checked); renderPlan(); }
+  else if(c.dataset.g){ toggleTask(c.dataset.g, c.dataset.t, c.checked); renderAllViews(); }
+});
+$('#addRoutine').addEventListener('click',()=>openRoutineModal(null));
+
+/* ---------- 視窗：新增／編輯恆常任務 ---------- */
+function openRoutineModal(id){
+  const isNew = !id;
+  const r = isNew
+    ? {id:uid(), name:'', days:[], time:'', dur:0, alarm:'', note:'', color:R_COLORS[routine.items.length % R_COLORS.length], paused:false, rev:1, created:new Date().toISOString()}
+    : routine.items.find(x=>x.id===id);
+  if(!r) return;
+  let days = new Set(r.days), err = '', confirmDel = false;
+  const root = $('#modalRoot');
+  const readVals = ()=>({
+    name:$('#rName').value, time:$('#rTime').value, dur:$('#rDur').value,
+    alarm:$('#rAlarm').value, note:$('#rNote').value, paused:$('#rPaused').checked
+  });
+  const paintDays = ()=> $$('#rDays button').forEach(b=>b.classList.toggle('on', days.has(parseInt(b.dataset.d))));
+
+  function paint(v){
+    v = v || {name:r.name, time:r.time, dur:r.dur||'', alarm:r.alarm, note:r.note, paused:r.paused};
+    root.innerHTML = `
+    <div class="mbg" id="mbg"><div class="modal" style="--c:${rColor(r)}">
+      <div class="top"><div><h3>${isNew?'新增恆常任務':'編輯恆常任務'}</h3></div><button class="close" id="mclose">×</button></div>
+      ${err ? `<div class="warn">${esc(err)}</div>` : ''}
+      <div class="field"><label>任務名稱</label><input id="rName" type="text" value="${escA(v.name)}" placeholder="例如：跑步" autocomplete="off"></div>
+      <div class="field"><label>逢星期幾（可以多選）</label>
+        <div class="seg" id="rDays">${WD_ORDER.map(d=>`<button type="button" data-d="${d}">${WD[d]}</button>`).join('')}</div>
+        <div><button type="button" class="txtbtn" data-q="all">每日</button> <button type="button" class="txtbtn" data-q="work">星期一至五</button> <button type="button" class="txtbtn" data-q="we">週末</button></div>
+      </div>
+      <div class="field"><label>時間（唔填 = 全日任務）</label><input id="rTime" type="time" value="${escA(v.time)}"></div>
+      <div class="field"><label>長度（分鐘；有填時間先有用，唔填當 30 分鐘）</label><input id="rDur" type="number" min="0" max="1440" step="5" value="${escA(String(v.dur))}"></div>
+      <div class="field"><label>提醒（匯出到 iPhone 日曆先會生效）</label>
+        <select id="rAlarm">${ALARMS.map(([k,n])=>`<option value="${k}" ${v.alarm===k?'selected':''}>${n}</option>`).join('')}</select>
+        <div class="hint">冇填時間嘅任務，提醒會喺當日 9:00。</div></div>
+      <div class="field"><label>備註</label><input id="rNote" type="text" value="${escA(v.note)}" autocomplete="off"></div>
+      <label class="chk"><input type="checkbox" id="rPaused" ${v.paused?'checked':''}> 暫停（唔顯示，亦唔會匯出）</label>
+      <div class="macts">
+        <div>${isNew ? '' : (confirmDel
+          ? `<span class="cf">確定刪除？</span><button class="dangerbtn" id="rDelYes">刪除</button> <button class="txtbtn" id="rDelNo">取消</button>`
+          : `<button class="txtbtn danger" id="rDel">刪除</button>`)}</div>
+        <div class="r"><button class="btn ghost" id="rCancel">取消</button><button class="btn" id="rSave">儲存</button></div>
+      </div>
+    </div></div>`;
+    wireClose();
+    paintDays();
+    $$('#rDays button').forEach(b=>b.addEventListener('click',()=>{
+      const d = parseInt(b.dataset.d);
+      if(days.has(d)) days.delete(d); else days.add(d);
+      paintDays();
+    }));
+    $$('#modalRoot [data-q]').forEach(b=>b.addEventListener('click',()=>{
+      days = new Set(b.dataset.q==='all' ? [0,1,2,3,4,5,6] : b.dataset.q==='work' ? [1,2,3,4,5] : [6,0]);
+      paintDays();
+    }));
+    $('#rCancel').onclick = closeModal;
+    $('#rSave').onclick = ()=>{
+      const val = readVals(), name = val.name.trim();
+      if(!name){ err = '請輸入任務名稱。'; paint(val); return; }
+      if(!days.size){ err = '請最少揀一日。'; paint(val); return; }
+      const dur = Math.max(0, Math.min(1440, parseInt(val.dur) || 0));
+      Object.assign(r, {name, days:[...days].sort((a,b)=>a-b), time:val.time||'', dur, alarm:val.alarm, note:val.note.trim(), paused:val.paused});
+      if(isNew) routine.items.push(r); else r.rev = (r.rev||1) + 1;
+      saveRoutine(); closeModal();
+    };
+    const d1 = $('#rDel'); if(d1) d1.onclick = ()=>{ const val = readVals(); confirmDel = true; paint(val); };
+    const d2 = $('#rDelNo'); if(d2) d2.onclick = ()=>{ const val = readVals(); confirmDel = false; paint(val); };
+    const d3 = $('#rDelYes'); if(d3) d3.onclick = ()=>{
+      routine.items = routine.items.filter(x=>x.id!==r.id);
+      Object.keys(routine.done).forEach(k=>{
+        routine.done[k] = routine.done[k].filter(x=>x!==r.id);
+        if(!routine.done[k].length) delete routine.done[k];
+      });
+      saveRoutine(); closeModal();
+    };
+    if(isNew) $('#rName').focus();
+  }
+  paint();
+}
+
+/* ---------- 匯出 iPhone 日曆（.ics） ----------
+   每個恆常任務變成一個每週重複嘅事件（RRULE），匯入一次就會自動逢週出現。
+   時間用「浮動時間」（冇時區），跟 iPhone 本身嘅時區。 */
+const ICS_DAY = ['SU','MO','TU','WE','TH','FR','SA'];
+const icsD = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+const icsDT = d => `${icsD(d)}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+const icsEsc = s => String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line){                       // 每行最多 75 bytes（UTF-8），超出就折行
+  const enc = new TextEncoder();
+  let out = '', cur = '', bytes = 0;
+  for(const ch of line){
+    const b = enc.encode(ch).length;
+    if(bytes + b > 75){ out += cur + '\r\n '; cur = ch; bytes = 1 + b; }
+    else{ cur += ch; bytes += b; }
+  }
+  return out + cur;
+}
+function buildIcs(list){
+  const now = new Date();
+  const stamp = now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jarvis//Routine//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Jarvis 恆常任務'];
+  list.forEach(r=>{
+    const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());   // 由今日起第一個啱嘅日子
+    for(let i=0; i<7 && !r.days.includes(d0.getDay()); i++) d0.setDate(d0.getDate()+1);
+    L.push('BEGIN:VEVENT', `UID:jarvis-routine-${r.id}@do-me-a-flavour`, `DTSTAMP:${stamp}`, `SEQUENCE:${r.rev||1}`);
+    if(r.time){
+      const [h,m] = r.time.split(':').map(Number);
+      const st = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), h, m);
+      const en = new Date(st.getTime() + (r.dur || 30) * 60000);
+      L.push(`DTSTART:${icsDT(st)}`, `DTEND:${icsDT(en)}`);
+    }else{
+      const nx = new Date(d0); nx.setDate(nx.getDate()+1);
+      L.push(`DTSTART;VALUE=DATE:${icsD(d0)}`, `DTEND;VALUE=DATE:${icsD(nx)}`, 'TRANSP:TRANSPARENT');
+    }
+    L.push(`RRULE:FREQ=WEEKLY;BYDAY=${WD_ORDER.filter(d=>r.days.includes(d)).map(d=>ICS_DAY[d]).join(',')}`);
+    L.push(`SUMMARY:${icsEsc(r.name)}`);
+    if(r.note) L.push(`DESCRIPTION:${icsEsc(r.note)}`);
+    if(r.alarm){
+      const trig = r.time ? (r.alarm==='on' ? 'PT0S' : (r.alarm==='60' ? '-PT1H' : '-PT10M')) : 'PT9H';
+      L.push('BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(r.name)}`,`TRIGGER:${trig}`,'END:VALARM');
+    }
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+function setPlanMsg(t){ $('#planMsg').textContent = t; }
+async function exportRoutineIcs(){
+  const list = routine.items.filter(r=>!r.paused && r.days.length);
+  if(!list.length){ setPlanMsg('未有可以匯出嘅恆常任務（暫停咗嘅唔會匯出）。'); return; }
+  const text = buildIcs(list);
+  if(isIOS && typeof File==='function' && navigator.canShare){
+    try{
+      const file = new File([text], 'jarvis-routine.ics', {type:'text/calendar'});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:'Jarvis 恆常任務'});
+        setPlanMsg('喺分享選單揀「日曆」（或者先存入「檔案」，再開啟呢個檔案），然後撳「加入全部」。建議揀一個專用日曆，例如「Jarvis」，日後想清走最方便。');
+        return;
+      }
+    }catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  const url = URL.createObjectURL(new Blob([text], {type:'text/calendar;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'jarvis-routine.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  setPlanMsg(`已產生 jarvis-routine.ics（${list.length} 個任務）。喺 iPhone 開啟呢個檔案，撳「加入全部」，建議揀一個專用日曆。`);
+}
+$('#icsBtn').addEventListener('click',exportRoutineIcs);
+
+/* =====================================================================
+   連結收藏：貼連結 → 自動識別類型 → 表格列出
+   類型只靠網址判斷（網頁冇得去讀目標網站嘅標題），所以未必百分百準，可以喺「編輯」改。
+   資料：links = [{id, url, title, type, created}]，儲存喺 Firebase 嘅 links 欄位
+   ===================================================================== */
+const LK_TYPES = [
+  {k:'video',   name:'影片',       color:'#C0453A'},
+  {k:'music',   name:'音樂',       color:'#7A4FA3'},
+  {k:'social',  name:'社交',       color:'#3B6EA5'},
+  {k:'shop',    name:'購物',       color:'#D98A2B'},
+  {k:'map',     name:'地圖',       color:'#6F7C5C'},
+  {k:'doc',     name:'文件／雲端', color:'#2F8F8A'},
+  {k:'eng',     name:'工程／規範', color:'#6B3F55'},
+  {k:'code',    name:'程式',       color:'#5A5750'},
+  {k:'learn',   name:'學習',       color:'#8A6D3B'},
+  {k:'article', name:'文章／新聞', color:'#B8842E'},
+  {k:'image',   name:'圖片',       color:'#C4608A'},
+  {k:'other',   name:'其他',       color:'#8D8A7F'}
+];
+const lkType = k => LK_TYPES.find(t=>t.k===k) || LK_TYPES[LK_TYPES.length-1];
+/* 按順序比對網站名（子網域都算），第一個中咗就係嗰個類型 */
+const LK_RULES = [
+  ['music',  /(^|\.)(spotify\.com|soundcloud\.com|music\.apple\.com|podcasts\.apple\.com|music\.youtube\.com|bandcamp\.com|kkbox\.com)$/],
+  ['video',  /(^|\.)(youtube\.com|youtu\.be|vimeo\.com|bilibili\.com|b23\.tv|tiktok\.com|twitch\.tv|netflix\.com|dailymotion\.com)$/],
+  ['social', /(^|\.)(facebook\.com|fb\.com|fb\.watch|instagram\.com|threads\.net|threads\.com|twitter\.com|x\.com|linkedin\.com|reddit\.com|weibo\.com|xiaohongshu\.com|xhslink\.com|t\.me|telegram\.me|wa\.me|whatsapp\.com|discord\.com|discord\.gg|pinterest\.com|lihkg\.com)$/],
+  ['shop',   /(^|\.)(amazon\.[a-z.]{2,6}|amzn\.to|amzn\.com|a\.co|ebay\.[a-z.]{2,6}|taobao\.com|tmall\.com|aliexpress\.com|walmart\.[a-z.]{2,6}|costco\.[a-z.]{2,6}|bestbuy\.[a-z.]{2,6}|canadiantire\.ca|homedepot\.[a-z.]{2,6}|ikea\.com|temu\.com|shein\.com)$/],
+  ['map',    /(^|\.)(maps\.app\.goo\.gl|openstreetmap\.org|waze\.com|maps\.apple\.com)$/],
+  ['doc',    /(^|\.)(docs\.google\.com|drive\.google\.com|sheets\.google\.com|slides\.google\.com|dropbox\.com|notion\.so|notion\.site|onedrive\.live\.com|sharepoint\.com|1drv\.ms|figma\.com|canva\.com|airtable\.com|trello\.com)$/],
+  ['eng',    /(^|\.)(ashrae\.org|nfpa\.org|csagroup\.org|peo\.on\.ca|ieee\.org|asme\.org|iccsafe\.org|e-laws\.ontario\.ca|autodesk\.com|bluebeam\.com|nrc-cnrc\.gc\.ca|energystar\.gov|usgbc\.org|cagbc\.org|bcxa\.org)$/],
+  ['code',   /(^|\.)(github\.com|gitlab\.com|stackoverflow\.com|stackexchange\.com|npmjs\.com|pypi\.org|developer\.mozilla\.org|codepen\.io|replit\.com|console\.firebase\.google\.com)$/],
+  ['learn',  /(^|\.)(coursera\.org|udemy\.com|edx\.org|khanacademy\.org|skillshare\.com)$/],
+  ['article',/(^|\.)(medium\.com|substack\.com|wikipedia\.org|cbc\.ca|bbc\.com|bbc\.co\.uk|cnn\.com|nytimes\.com|theglobeandmail\.com|globalnews\.ca|reuters\.com|bloomberg\.com|hk01\.com|mingpao\.com|thestar\.com|wsj\.com|theguardian\.com|forbes\.com|investopedia\.com)$/]
+];
+const LK_EXT = [
+  ['image', /\.(jpe?g|png|gif|webp|svg|heic|bmp)$/],
+  ['video', /\.(mp4|mov|mkv|webm|avi)$/],
+  ['music', /\.(mp3|m4a|wav|flac|aac)$/],
+  ['doc',   /\.(pdf|docx?|xlsx?|pptx?|csv|txt|dwg|rvt)$/]
+];
+function lkHost(u){ try{ return new URL(u).hostname.toLowerCase().replace(/^www\./,''); }catch(e){ return ''; } }
+function lkDetect(u){
+  let x; try{ x = new URL(u); }catch(e){ return 'other'; }
+  const host = x.hostname.toLowerCase().replace(/^www\./,''), path = x.pathname.toLowerCase();
+  for(const [k,re] of LK_EXT) if(re.test(path)) return k;
+  if(host==='maps.google.com' || (/(^|\.)google\.[a-z.]{2,6}$/.test(host) && /^\/maps(\/|$)/.test(path))) return 'map';
+  for(const [k,re] of LK_RULES) if(re.test(host)) return k;
+  return 'other';
+}
+function lkShort(u){
+  try{
+    const x = new URL(u);
+    const s = x.host.replace(/^www\./,'') + (x.pathname==='/' ? '' : x.pathname) + x.search;
+    return s.length > 64 ? s.slice(0,61) + '…' : s;
+  }catch(e){ return u; }
+}
+/* 比較用嘅 key：唔理 www、結尾斜線、#、同追蹤參數（utm_、fbclid 等） */
+function lkKey(u){
+  try{
+    const x = new URL(u), drop = [];
+    x.searchParams.forEach((v,k)=>{ if(/^(utm_.+|fbclid|gclid|igshid|mc_eid|mc_cid|ref_src|si)$/i.test(k)) drop.push(k); });
+    drop.forEach(k=>x.searchParams.delete(k));
+    x.searchParams.sort();
+    return x.hostname.toLowerCase().replace(/^www\./,'') + x.pathname.replace(/\/+$/,'') + x.search;
+  }catch(e){ return u; }
+}
+
+/* ---------- 由文字入面抽連結 ---------- */
+const LK_URL_RE = /(?:https?:\/\/|www\.)[^\s<>"'`　-〿＀-￯]+|\b(?:[a-z0-9-]+\.)+(?:com|ca|org|net|io|co|hk|cn|tw|jp|uk|gov|edu|app|dev|me|ly|be|tv|gl|to|so|ms|cc|ai|xyz|info|site)(?:\/[^\s<>"'`　-〿＀-￯]*)?/gi;
+function lkExtract(line){
+  const re = new RegExp(LK_URL_RE.source, 'gi'), out = [];
+  let m;
+  while((m = re.exec(line))){
+    if(m.index > 0 && line[m.index-1] === '@') continue;                 // 電郵地址，唔係連結
+    if(!/^(https?:\/\/|www\.)/i.test(m[0]) && /:\/\/$/.test(line.slice(0, m.index))) continue;   // ftp:// 之類，唔好硬改做 https
+    let s = m[0];
+    for(;;){                                                              // 去走句尾標點
+      const c = s[s.length-1];
+      if(c && '.,;:!?'.includes(c)) s = s.slice(0,-1);
+      else if(c === ')' && (s.match(/\(/g)||[]).length < (s.match(/\)/g)||[]).length) s = s.slice(0,-1);
+      else break;
+    }
+    if(!s) continue;
+    const u = /^https?:\/\//i.test(s) ? s : 'https://' + s;
+    let x; try{ x = new URL(u); }catch(e){ continue; }
+    if(!/^https?:$/.test(x.protocol) || !x.hostname.includes('.')) continue;
+    out.push({url:x.href, start:m.index, end:m.index + s.length});
+  }
+  return out;
+}
+/* 一段文字 → [{url, title}]。WhatsApp 轉嚟嘅「標題 + 連結」會自動將標題當名稱 */
+function lkParse(text){
+  const out = [], seen = new Set();
+  let pending = '';
+  String(text || '').split(/\r?\n/).forEach(raw=>{
+    const line = raw.trim();
+    if(!line){ pending = ''; return; }
+    const found = lkExtract(line);
+    if(!found.length){ pending = line; return; }
+    let rest = line;
+    for(let i=found.length-1; i>=0; i--) rest = rest.slice(0, found[i].start) + ' ' + rest.slice(found[i].end);
+    rest = rest.replace(/[(（\[【「]\s*[)）\]】」]/g,'').replace(/\s+/g,' ')
+               .replace(/^[\s:：\-—–|·,，、;；.。!！?？]+|[\s:：\-—–|·,，、;；]+$/g,'').trim();
+    const title = found.length === 1 ? (rest || pending).slice(0,120) : '';
+    found.forEach((f,i)=>{
+      if(seen.has(f.url)) return;
+      seen.add(f.url);
+      out.push({url:f.url, title: i===0 ? title : ''});
+    });
+    pending = '';
+  });
+  return out;
+}
+
+function migrateLinks(a){
+  return (Array.isArray(a) ? a : []).map(r=>{
+    if(!r) return null;
+    let url;
+    try{ const x = new URL(String(r.url||'')); if(!/^https?:$/.test(x.protocol)) return null; url = x.href; }catch(e){ return null; }
+    return {
+      id: r.id || uid(), url, title: String(r.title||'').slice(0,200),
+      type: LK_TYPES.some(t=>t.k===r.type) ? r.type : lkDetect(url),
+      created: r.created || new Date().toISOString()
+    };
+  }).filter(Boolean);
+}
+let links = migrateLinks(lsGet(LS_L, []));
+function saveLinks(){ lsSet(LS_L, links); push('links'); }
+
+let lkQ = '', lkT = '', lkPendingDel = null, pendingLk = null, lkUndo = null;
+const lkTypeOpts = (sel, autoLabel) =>
+  (autoLabel ? `<option value="">${autoLabel}</option>` : '') +
+  LK_TYPES.map(t=>`<option value="${t.k}" ${t.k===sel?'selected':''}>${t.name}</option>`).join('');
+$('#lkType').innerHTML = lkTypeOpts('', '自動識別類型');
+
+function setLkBar(html, warn){
+  const b = $('#lkBar');
+  b.innerHTML = html || ''; b.hidden = !html; b.classList.toggle('warn2', !!warn);
+}
+
+/* ---------- 表格 ---------- */
+function renderLinks(){
+  if(!document.getElementById('lkTable')) return;
+  const counts = {};
+  links.forEach(l=>{ counts[l.type] = (counts[l.type]||0) + 1; });
+  if(lkT && !counts[lkT]) lkT = '';
+  $('#lkFilterType').innerHTML = `<option value="">全部類型（${links.length}）</option>` +
+    LK_TYPES.filter(t=>counts[t.k]).map(t=>`<option value="${t.k}" ${t.k===lkT?'selected':''}>${t.name}（${counts[t.k]}）</option>`).join('');
+  $('#lkClear').disabled = !links.length;
+  $('#lkCopyAll').disabled = !links.length;
+
+  const q = lkQ.trim().toLowerCase();
+  const rows = links
+    .filter(l=>(!lkT || l.type===lkT) && (!q || (l.title + ' ' + l.url + ' ' + lkType(l.type).name).toLowerCase().includes(q)))
+    .sort((a,b)=>b.created.localeCompare(a.created));
+  $('#lkSum').textContent = !links.length ? '' : rows.length === links.length ? `共 ${links.length} 個連結` : `顯示 ${rows.length} / ${links.length} 個連結`;
+  if(!rows.length){
+    $('#lkTable').innerHTML = `<div class="empty">${links.length ? '搵唔到符合嘅連結。' : '仲未有儲存嘅連結，喺上面貼上第一條。'}</div>`;
+    return;
+  }
+  $('#lkTable').innerHTML = `<table class="lk">
+    <thead><tr><th class="t">類型</th><th>連結</th><th></th></tr></thead>
+    <tbody>${rows.map(l=>{
+      const ty = lkType(l.type);
+      return `<tr data-id="${l.id}">
+        <td class="t"><span class="ltype" style="--c:${ty.color}">${ty.name}</span></td>
+        <td class="n"><span class="ltype mob" style="--c:${ty.color}">${ty.name}</span><a href="${escA(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title || lkShort(l.url))}</a>
+          <div class="sm">${esc(lkHost(l.url))} · ${ymd(new Date(l.created))}</div></td>
+        <td class="a">${lkPendingDel===l.id
+          ? `<div class="lacts"><button class="cpd-yes" data-lact="delyes">確定刪除</button> <button class="txtbtn" data-lact="delno">取消</button></div>`
+          : `<div class="lacts"><button class="txtbtn" data-lact="copy">複製</button> <button class="txtbtn" data-lact="edit">編輯</button> <button class="txtbtn danger" data-lact="del">刪除</button></div>`}</td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+$('#lkTable').addEventListener('click',e=>{
+  const b = e.target.closest('[data-lact]'); if(!b) return;
+  const id = b.closest('tr').dataset.id, act = b.dataset.lact;
+  const l = links.find(x=>x.id===id); if(!l) return;
+  if(act==='copy') copyText(l.url).then(ok=>setLkBar(ok ? '已複製連結。' : '複製唔到，請長按連結手動複製。', !ok));
+  if(act==='edit') openLinkModal(id);
+  if(act==='del'){ lkPendingDel = id; renderLinks(); }
+  if(act==='delno'){ lkPendingDel = null; renderLinks(); }
+  if(act==='delyes'){ links = links.filter(x=>x.id!==id); lkPendingDel = null; saveLinks(); renderLinks(); }
+});
+$('#lkSearch').addEventListener('input',e=>{ lkQ = e.target.value; lkPendingDel = null; renderLinks(); });
+$('#lkFilterType').addEventListener('change',e=>{ lkT = e.target.value; lkPendingDel = null; renderLinks(); });
+
+/* ---------- 儲存 ---------- */
+function updateLkPre(){
+  const box = $('#lkPre'), raw = $('#lkUrl').value;
+  if(!raw.trim()){ box.textContent = ''; return; }
+  const found = lkParse(raw), forced = $('#lkType').value;
+  if(!found.length){ box.textContent = '未偵測到連結'; return; }
+  if(found.length === 1){
+    const t = lkType(forced || lkDetect(found[0].url));
+    box.innerHTML = `識別為：<span class="ltype" style="--c:${t.color}">${t.name}</span> ${esc(lkHost(found[0].url))}${found[0].title ? ' · 名稱：' + esc(found[0].title) : ''}`;
+    return;
+  }
+  const c = {};
+  found.forEach(f=>{ const k = forced || lkDetect(f.url); c[k] = (c[k]||0) + 1; });
+  box.textContent = `偵測到 ${found.length} 條連結：` + Object.entries(c).map(([k,n])=>`${lkType(k).name} ${n}`).join('、');
+}
+function submitLinks(){
+  setLkBar(''); $('#lkDup').innerHTML = ''; pendingLk = null;
+  const found = lkParse($('#lkUrl').value);
+  if(!found.length){ setLkBar('冇偵測到連結，請貼上 http:// 或 https:// 開頭嘅連結。', true); return; }
+  const forced = $('#lkType').value, name = $('#lkName').value.trim().slice(0,200), now = Date.now();
+  const items = found.map((f,i)=>({
+    id:uid(), url:f.url, title:(found.length===1 && name) ? name : f.title,
+    type:forced || lkDetect(f.url), created:new Date(now - i).toISOString()    // 第一條排最頂
+  }));
+  const have = new Map(links.map(l=>[lkKey(l.url), l]));
+  const fresh = items.filter(it=>!have.has(lkKey(it.url)));
+  const skipped = items.length - fresh.length;
+  if(items.length === 1 && skipped){
+    const ex = have.get(lkKey(items[0].url));
+    pendingLk = items;
+    $('#lkDup').innerHTML = `<div class="warn" style="margin-top:10px">呢條連結已經儲存過（${esc(ex.title || lkShort(ex.url))}，${ymd(new Date(ex.created))}）。
+      <div style="margin-top:8px"><button type="button" class="btn ghost" style="padding:5px 10px;font-size:12px" data-ldup="force">仍然儲存</button>
+      <button type="button" class="txtbtn" data-ldup="cancel">取消</button></div></div>`;
+    return;
+  }
+  finishAdd(fresh, skipped);
+}
+function finishAdd(items, skipped){
+  if(items.length){ links.push(...items); saveLinks(); }
+  $('#lkUrl').value = ''; $('#lkName').value = ''; $('#lkPre').textContent = ''; $('#lkDup').innerHTML = ''; pendingLk = null;
+  if(!items.length) setLkBar('呢啲連結全部都已經儲存過。', true);
+  else if(items.length === 1) setLkBar(`已儲存，類型：${esc(lkType(items[0].type).name)}。`);
+  else setLkBar(`已儲存 ${items.length} 條連結${skipped ? `，略過 ${skipped} 條已經儲存過嘅` : ''}。`);
+  renderLinks();
+}
+$('#lkForm').addEventListener('submit',e=>{ e.preventDefault(); submitLinks(); });
+$('#lkUrl').addEventListener('input',updateLkPre);
+$('#lkType').addEventListener('change',updateLkPre);
+$('#lkUrl').addEventListener('keydown',e=>{
+  if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); submitLinks(); }   // Enter 儲存，Shift+Enter 換行
+});
+$('#lkDup').addEventListener('click',e=>{
+  const b = e.target.closest('[data-ldup]'); if(!b) return;
+  if(b.dataset.ldup==='force' && pendingLk) finishAdd(pendingLk, 0);
+  else{ pendingLk = null; $('#lkDup').innerHTML = ''; }
+});
+$('#lkPaste').addEventListener('click',async()=>{
+  try{
+    const t = await navigator.clipboard.readText();
+    $('#lkUrl').value = t; updateLkPre(); submitLinks();
+  }catch(e){ setLkBar('瀏覽器唔俾讀取剪貼簿，請長按輸入框手動貼上，再撳「儲存」。', true); }
+});
+
+/* ---------- 編輯 ---------- */
+function openLinkModal(id){
+  const l = links.find(x=>x.id===id); if(!l) return;
+  let err = '';
+  const root = $('#modalRoot');
+  function paint(v){
+    v = v || {url:l.url, title:l.title, type:l.type};
+    root.innerHTML = `
+    <div class="mbg" id="mbg"><div class="modal" style="--c:${lkType(v.type || l.type).color}">
+      <div class="top"><div><h3>編輯連結</h3></div><button class="close" id="mclose">×</button></div>
+      ${err ? `<div class="warn">${esc(err)}</div>` : ''}
+      <div class="field"><label>網址</label><input id="lkeUrl" type="text" value="${escA(v.url)}" autocomplete="off"></div>
+      <div class="field"><label>名稱／備註</label><input id="lkeTitle" type="text" value="${escA(v.title)}" autocomplete="off"></div>
+      <div class="field"><label>類型</label><select id="lkeType">${lkTypeOpts(v.type, '自動識別')}</select></div>
+      <div class="macts"><div></div><div class="r"><button class="btn ghost" id="lkeCancel">取消</button><button class="btn" id="lkeSave">儲存</button></div></div>
+    </div></div>`;
+    wireClose();
+    $('#lkeCancel').onclick = closeModal;
+    $('#lkeSave').onclick = ()=>{
+      const val = {url:$('#lkeUrl').value, title:$('#lkeTitle').value, type:$('#lkeType').value};
+      const f = lkParse(val.url)[0];
+      if(!f){ err = '請輸入有效嘅網址（http:// 或 https:// 開頭）。'; paint(val); return; }
+      l.url = f.url; l.title = val.title.trim().slice(0,200); l.type = val.type || lkDetect(f.url);
+      saveLinks(); closeModal();
+    };
+    if(!err) $('#lkeTitle').focus();
+  }
+  paint();
+}
+
+/* ---------- 複製全部／清除全部（要確認，30 秒內可還原） ---------- */
+function allLinksText(){
+  return [...links].sort((a,b)=>b.created.localeCompare(a.created))
+    .map(l=>(l.title ? l.title + '\n' : '') + l.url).join('\n\n');
+}
+$('#lkCopyAll').addEventListener('click',async()=>{
+  setLkBar((await copyText(allLinksText())) ? `已複製全部 ${links.length} 個連結。` : '複製唔到，請逐條複製。', false);
+});
+$('#lkClear').addEventListener('click',()=>{ if(links.length) openClearModal(); });
+function openClearModal(){
+  const n = links.length, root = $('#modalRoot');
+  root.innerHTML = `
+  <div class="mbg" id="mbg"><div class="modal" style="--c:#A6543D">
+    <div class="top"><div><h3>清除全部連結</h3></div><button class="close" id="mclose">×</button></div>
+    <div class="warn">你有 <b>${n}</b> 個已儲存嘅連結。清除後會同步清走所有裝置上嘅連結，只有清除後 30 秒內可以喺呢頁按「還原」。</div>
+    <div class="srow"><button class="btn ghost" id="clCopy" type="button">先複製全部連結</button></div>
+    <div id="clMsg" class="plain" style="margin:0 0 10px"></div>
+    <label class="chk"><input type="checkbox" id="clOk"> 我確定要清除全部 ${n} 個連結</label>
+    <div class="macts"><div></div><div class="r"><button class="btn" id="clCancel" type="button">取消</button><button class="dangerbtn" id="clGo" type="button" disabled>清除全部</button></div></div>
+  </div></div>`;
+  wireClose();
+  $('#clOk').addEventListener('change',e=>{ $('#clGo').disabled = !e.target.checked; });
+  $('#clCancel').onclick = closeModal;
+  $('#clCopy').onclick = async()=>{ $('#clMsg').textContent = (await copyText(allLinksText())) ? '已複製，之後可以貼返落「儲存連結」嗰格還原。' : '複製唔到，請取消後逐條複製。'; };
+  $('#clGo').onclick = ()=>{
+    if(!$('#clOk').checked) return;
+    const u = {items:[...links]};
+    lkUndo = u; links = []; lkPendingDel = null; saveLinks(); closeModal();
+    setLkBar(`已清除 ${u.items.length} 個連結。<button type="button" class="linkbtn" data-lundo="1">還原</button>`, true);
+    u.timer = setTimeout(()=>{ if(lkUndo === u){ lkUndo = null; setLkBar(''); } }, 30000);
+  };
+}
+$('#lkBar').addEventListener('click',e=>{
+  if(!e.target.closest('[data-lundo]') || !lkUndo) return;
+  clearTimeout(lkUndo.timer);
+  const have = new Set(links.map(l=>l.id)), back = lkUndo.items.filter(l=>!have.has(l.id));
+  links = [...links, ...back]; lkUndo = null; saveLinks();
+  setLkBar(`已還原 ${back.length} 個連結。`); renderLinks();
+});
+
+/* =====================================================================
    分頁 + 啟動
    ===================================================================== */
-const TABS = ['friends','goals','cpd','map'];
+const TABS = ['friends','goals','plan','cpd','map','links'];
 function showTab(t){
   TABS.forEach(x=>{ $('#view-'+x).hidden = (x!==t); });
   $$('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
   try{ localStorage.setItem(LS_TAB, t); }catch(e){}
+  if(t==='plan') renderPlan();
 }
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
